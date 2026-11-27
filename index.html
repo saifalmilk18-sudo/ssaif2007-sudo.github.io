@@ -1045,5 +1045,43 @@
       }
     });
   </script>
+  if (mode === "xor-step") {
+      const bitsA = text.replace(/[^01]/g, "") || "1011";
+      const bitsB = (keyRaw.replace(/[^01]/g, "") || "1100").padEnd(bitsA.length, "0");
+      let lines = [مقارنة XOR بين A = ${bitsA} و B = ${bitsB}:, "----------------------------------------"];
+      let res = "";
+      for (let i = 0; i < bitsA.length; i++) {
+        const a = Number(bitsA[i]);
+        const b = Number(bitsB[i] ?? 0);
+        const x = a ^ b;
+        res += x;
+        lines.push(البت ${i + 1}: ${a} XOR ${b} = ${x} (${a === b ? "متشابهان -> 0" : "مختلفان -> 1"}));
+      }
+      lines.push("----------------------------------------", الناتج الثنائي: ${res});
+      out.textContent = lines.join("\n");
+      return;
+    }
+
+    if (mode === "lfsr-step") {
+      let reg = (text.replace(/[^01]/g, "") || "1011").split("").map(Number);
+      const steps = Math.max(1, Math.min(12, parseInt(keyRaw, 10) || 4));
+      let lines = [حالة المسجل الابتدائية: [${reg.join(" ")}] | عدد الخطوات: ${steps}, "----------------------------------------"];
+      let stream = [];
+      for (let s = 1; s <= steps; s++) {
+        const outBit = reg[reg.length - 1];
+        const feedback = reg[0] ^ reg[reg.length - 1];
+        stream.push(outBit);
+        lines.push(الخطوة ${s}: الخارج = ${outBit} | تغذية XOR (البت الأول ^ الأخير) = ${feedback});
+        reg = [feedback, ...reg.slice(0, -1)];
+        lines.push(   المسجل بعد الإزاحة: [${reg.join(" ")}]);
+      }
+      lines.push("----------------------------------------", سلسلة البتات الخارجة: ${stream.join(" ")});
+      out.textContent = lines.join("\n");
+    }
+  }
+
+  renderAlphabetGrid();
+  runStepByStep();
+</script>
 </body>
 </html>
