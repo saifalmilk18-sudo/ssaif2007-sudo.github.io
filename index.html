@@ -406,6 +406,30 @@ input::placeholder,
 textarea::placeholder {
   color: var(--muted, #94a3b8) !important;
 }
+    .solution,
+.steps,
+.step-solution,
+.answer-box,
+.card pre,
+.card code,
+[class*="sol"] {
+  background: var(--surface-alt, #162033) !important;
+  color: var(--ink, #f8fafc) !important;
+  border: 1px solid var(--border, rgba(248, 250, 252, 0.16)) !important;
+  border-radius: 10px !important;
+  padding: 12px !important;
+  line-height: 1.8 !important;
+}
+
+.solution span,
+.steps span,
+.step-solution span,
+.answer-box span,
+.card pre span,
+.card code span {
+  background: transparent !important;
+  color: inherit !important;
+}
   </style>
 </head>
 <body>
