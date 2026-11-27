@@ -1143,5 +1143,129 @@
   }
 })();
 </script>
+  <!-- قسم الشرح العملي خطوة بخطوة وجدول الحروف 0-25 -->
+<section id="practical-guide" class="card" style="margin-top: 20px;">
+  <h3>الشرح العملي خطوة بخطوة (قيصر، XOR، LFSR)</h3>
+  <p>دليل عملي يوضح كيفية كتابة خطوات الحل الامتحاني مع جدول ترتيب الحروف من 0 إلى 25.</p>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 16px;">
+    <div>
+      <label for="stepPlain">النص أو البتات:</label>
+      <input id="stepPlain" type="text" value="CAT" style="width: 100%; padding: 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-alt); color: var(--ink);" />
+    </div>
+    <div>
+      <label for="stepKey">المفتاح (رقم لقيصر أو بتات لـ XOR):</label>
+      <input id="stepKey" type="text" value="3" style="width: 100%; padding: 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-alt); color: var(--ink);" />
+    </div>
+    <div>
+      <label for="stepMode">العملية:</label>
+      <select id="stepMode" style="width: 100%; padding: 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-alt); color: var(--ink);">
+        <option value="caesar-enc">قيصر — تشفير (P + K) mod 26</option>
+        <option value="caesar-dec">قيصر — فك تشفير (C - K) mod 26</option>
+        <option value="xor-step">XOR — مقارنة بت ببت</option>
+        <option value="lfsr-step">LFSR — خطوات الإزاحة والتغذية</option>
+      </select>
+    </div>
+  </div>
+
+  <button type="button" onclick="runStepByStep()" style="padding: 10px 16px; border: none; border-radius: 10px; background: var(--primary); color: #fff; cursor: pointer;">
+    عرض خطوات الحل بالتفصيل
+  </button>
+
+  <pre id="stepOutput" style="margin-top: 14px; padding: 14px; border-radius: 10px; background: var(--surface-alt); border: 1px solid var(--border); white-space: pre-wrap; line-height: 1.8;"></pre>
+
+  <h4 style="margin-top: 18px;">جدول ترتيب الحروف الإنجليزية (A–Z = 0–25)</h4>
+  <div id="alphabetTable" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 8px; margin-top: 10px;"></div>
+</section>
+
+<script>
+  const alphaLetters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+
+  function renderAlphabetGrid() {
+    const grid = document.getElementById("alphabetTable");
+    if (!grid) return;
+    grid.innerHTML = alphaLetters.map((ch, idx) => 
+      <div style="padding: 8px; text-align: center; border-radius: 8px; background: var(--surface-alt); border: 1px solid var(--border);">
+        <strong>${ch}</strong><br />
+        <span style="color: var(--muted); font-size: 0.9em;">${idx}</span>
+      </div>
+    ).join("");
+  }
+
+  function mod26(n) {
+    return ((n % 26) + 26) % 26;
+  }
+
+  function runStepByStep() {
+    const text = (document.getElementById("stepPlain").value || "").trim().toUpperCase();
+    const keyRaw = (document.getElementById("stepKey").value || "").trim();
+    const mode = document.getElementById("stepMode").value;
+    const out = document.getElementById("stepOutput");
+
+    if (mode === "caesar-enc" || mode === "caesar-dec") {
+      const k = parseInt(keyRaw, 10) || 0;
+      const isEnc = mode === "caesar-enc";
+      let lines = [
+        isEnc ? وضع التشفير: C = (P + ${k}) mod 26 : وضع الفك: P = (C - ${k}) mod 26,
+        "----------------------------------------"
+      ];
+      let result = "";
+      for (const ch of text) {
+        const idx = alphaLetters.indexOf(ch);
+        if (idx === -1) {
+          result += ch;
+          lines.push(الرمز '${ch}' يُترك كما هو.);
+          continue;
+        }
+        const raw = isEnc ? idx + k : idx - k;
+        const finalIdx = mod26(raw);
+        const outChar = alphaLetters[finalIdx];
+        result += outChar;
+        lines.push(
+          الحرف '${ch}' (${idx}) ${isEnc ? "+" : "-"} ${k} = ${raw}  -->  mod 26 = ${finalIdx}  -->  '${outChar}'
+        );
+      }
+      lines.push("----------------------------------------", النتيجة النهائية: ${result});
+      out.textContent = lines.join("\n");
+      return;
+    }
+      if (mode === "xor-step") {
+      const bitsA = text.replace(/[^01]/g, "") || "1011";
+      const bitsB = (keyRaw.replace(/[^01]/g, "") || "1100").padEnd(bitsA.length, "0");
+      let lines = [مقارنة XOR بين A = ${bitsA} و B = ${bitsB}:, "----------------------------------------"];
+      let res = "";
+      for (let i = 0; i < bitsA.length; i++) {
+        const a = Number(bitsA[i]);
+        const b = Number(bitsB[i] ?? 0);
+        const x = a ^ b;
+        res += x;
+        lines.push(البت ${i + 1}: ${a} XOR ${b} = ${x} (${a === b ? "متشابهان -> 0" : "مختلفان -> 1"}));
+      }
+      lines.push("----------------------------------------", الناتج الثنائي: ${res});
+      out.textContent = lines.join("\n");
+      return;
+    }
+
+    if (mode === "lfsr-step") {
+      let reg = (text.replace(/[^01]/g, "") || "1011").split("").map(Number);
+      const steps = Math.max(1, Math.min(12, parseInt(keyRaw, 10) || 4));
+      let lines = [حالة المسجل الابتدائية: [${reg.join(" ")}] | عدد الخطوات: ${steps}, "----------------------------------------"];
+      let stream = [];
+      for (let s = 1; s <= steps; s++) {
+        const outBit = reg[reg.length - 1];
+        const feedback = reg[0] ^ reg[reg.length - 1];
+        stream.push(outBit);
+        lines.push(الخطوة ${s}: الخارج = ${outBit} | تغذية XOR (البت الأول ^ الأخير) = ${feedback});
+        reg = [feedback, ...reg.slice(0, -1)];
+        lines.push(   المسجل بعد الإزاحة: [${reg.join(" ")}]);
+      }
+      lines.push("----------------------------------------", سلسلة البتات الخارجة: ${stream.join(" ")});
+      out.textContent = lines.join("\n");
+    }
+  }
+
+  renderAlphabetGrid();
+  runStepByStep();
+</script>
 </body>
 </html>
