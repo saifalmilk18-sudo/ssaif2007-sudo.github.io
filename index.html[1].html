@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة نظم التشفير - الثالث المهني | تم الانشاء بواسطه سيف عدي هاشم</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #eef3f9;
+      --ink: #0f172a;
+      --muted: #475569;
+      --primary: #0f4c81;
+      --primary-dark: #093256;
+      --accent: #0d9488;
+      --accent-soft: #ccfbf1;
+      --warning-bg: #fef3c7;
+      --warning-ink: #92400e;
+      --success-bg: #dcfce7;
+      --success-ink: #166534;
+      --danger-bg: #fee2e2;
+      --danger-ink: #991b1b;
+      --border: #cbd5e1;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      direction: rtl;
+      text-align: right;
+      min-height: 100vh;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #ffffff;
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .brand-sub {
+      font-size: 0.9rem;
+      color: #e2e8f0;
+      margin-top: 2px;
+    }
+
+    .creator-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .student-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+
+    .student-name-tag {
+      font-weight: 700;
+      color: #fde68a;
+      font-size: 0.92rem;
+    }
+
+    /* Buttons & Inputs */
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 700;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-accent:hover {
+      background: #0f766e;
+    }
+
+    .btn-light {
+      background: #ffffff;
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+    }
+
+    .btn-light:hover {
+      background: var(--surface-alt);
+    }
+
+    .btn-small {
+      padding: 6px 11px;
+      font-size: 0.85rem;
+    }
+
+    input[type="text"], select {
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      min-width: 160px;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 0 16px 40px;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .nav-tab {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      padding: 12px 10px;
+      border-radius: 12px;
+      text-align: center;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .nav-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary-dark);
+    }
+
+    /* Cards & Sections */
+    .section-panel {
+      display: none;
+    }
+
+    .section-panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--surface-alt);
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .pill {
+      display: inline-block;
+      background: var(--surface-alt);
+      color: var(--primary-dark);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+
+    .solution-box {
+      display: none;
+      margin-top: 12px;
+      padding: 14px;
+      background: var(--success-bg);
+      color: var(--success-ink);
+      border: 1px solid #86efac;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    .solution-box.show {
+      display: block;
+    }
+
+    .info-callout {
+      background: var(--surface-alt);
+      border-right: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-top: 10px;
+      color: var(--ink);
+    }
+
+    .diagram-wrap {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    .quiz-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-alt);
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-top: 8px;
+      cursor: pointer;
+    }
+
+    .result-banner {
+      padding: 16px;
+      border-radius: 12px;
+      margin-top: 14px;
+      font-weight: 700;
+    }
+
+    .result-pass {
+      background: var(--success-bg);
+      color: var(--success-ink);
+    }
+
+    .result-review {
+      background: var(--warning-bg);
+      color: var(--warning-ink);
+    }
+
+    /* Login Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: var(--radius);
+      padding: 24px;
+      max-width: 440px;
+      width: 100%;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-group label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .field-group input, .field-group select {
+      width: 100%;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 18px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-creator {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .nav-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      input[type="text"], select {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Student Login Modal -->
+  <div id="loginModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="modal-card">
+      <h2 id="loginTitle" class="card-title" style="margin-bottom: 8px;">تسجيل دخول الطالب</h2>
+      <p style="color: var(--muted); margin-bottom: 16px; font-size: 0.92rem;">
+        أدخل اسمك الكامل ليظهر في المنصة وشهادة نتائج الاختبارات.
+      </p>
+      <div class="field-group">
+        <label for="studentNameInput">اسم الطالب الثلاثي / الكامل</label>
+        <input id="studentNameInput" type="text" placeholder="مثال: سيف عدي هاشم" />
+      </div>
+      <div class="field-group">
+        <label for="schoolNameInput">المدرسة / القسم (اختياري)</label>
+        <input id="schoolNameInput" type="text" placeholder="مثال: إعدادية بعقوبة المهنية - أمن سيبراني" />
+      </div>
+      <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px;">
+        <button type="button" class="btn-light" onclick="closeLoginModal()">إغلاق</button>
+        <button type="button" class="btn-primary" onclick="saveStudentProfile()">حفظ الدخول</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div class="brand-title">منصة نظم التشفير — الصف الثالث المهني</div>
+        <div class="brand-sub">فرع الحاسوب وتقنية المعلومات • اختصاص الأمن السيبراني</div>
+      </div>
+
+      <div class="creator-badge">تم الانشاء بواسطه سيف عدي هاشم</div>
+
+      <div class="student-box">
+        <span id="headerStudentDisplay" class="student-name-tag">الطالب: زائر</span>
+        <button type="button" class="btn-light btn-small" onclick="openLoginModal()">تسجيل / تغيير الاسم</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs" aria-label="أقسام المنصة">
+      <button type="button" class="nav-tab active" data-tab="summaries" onclick="switchTab('summaries')">الملخصات الكاملة</button>
+      <button type="button" class="nav-tab" data-tab="chapter-qa" onclick="switchTab('chapter-qa')">أسئلة الفصول وحلولها</button>
+      <button type="button" class="nav-tab" data-tab="solved" onclick="switchTab('solved')">أسئلة محلولة</button>
+      <button type="button" class="nav-tab" data-tab="lab" onclick="switchTab('lab')">المختبر التفاعلي</button>
+      <button type="button" class="nav-tab" data-tab="exams" onclick="switchTab('exams')">الاختبارات</button>
+      <button type="button" class="nav-tab" data-tab="diagrams" onclick="switchTab('diagrams')">الرسومات والمخططات</button>
+      <button type="button" class="nav-tab" data-tab="sources" onclick="switchTab('sources')">المصادر والمراجع</button>
+    </nav>
+
+    <!-- 1. Full Summaries -->
+    <section id="panel-summaries" class="section-panel active">
+      <div class="card">
+        <div class="card-header-row">
+          <h1 class="card-title">الملخصات الشاملة لمنهج نظم التشفير</h1>
+          <span class="pill">مراجعة مركزة لجميع الفصول</span>
+        </div>
+        <p style="color: var(--muted);">
+          ملخصات منظمة تغطي المفاهيم الأساسية، التشفير التقليدي، الأنظمة المتماثلة والمسجلات الزاحفة، وخوارزميات المفتاح العام والتوقيع الرقمي.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-header-row">
+            <h2 class="card-title">الفصل الأول: الأساسيات والتشفير التقليدي</h2>
+            <span class="pill">الفصل 1</span>
+          </div>
+          <p><strong>المفاهيم الأساسية:</strong> النص الصريح (Plaintext)، النص المشفر (Ciphertext)، المفتاح (Key)، خوارزمية التشفير وفك التشفير، ومبدأ كيركهوفس الذي ينص على أن أمن النظام يعتمد على سرية المفتاح لا على إخفاء الخوارزمية.</p>
+          <div class="info-callout">
+            <strong>أنواع التشفير التقليدي:</strong> تشفير التعويض (مثل قيصر وفيجينير والمصفوفات/هيل)، وتشفير الانتقال/البدل (إعادة ترتيب مواقع الحروف)، بالإضافة إلى خوارزمية إقليدس لإيجاد القاسم المشترك الأعظم (GCD) وتحديد المعكوس الضربي.
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header-row">
+            <h2 class="card-title">الفصل الثاني: التشفير المتماثل و LFSR و DES</h2>
+            <span class="pill">الفصل 2</span>
+          </div>
+          <p><strong>التشفير المتماثل:</strong> يستخدم المفتاح نفسه للتشفير وفك التشفير، ومن أبرز أنظمته المرة الواحدة (OTP) الذي يحقق سرية مثالية عند توفر مفتاح عشوائي بطول الرسالة يُستخدم مرة واحدة فقط.</p>
+          <div class="info-callout">
+            <strong>المسجلات الزاحفة و DES:</strong> تعتمد المسجلات الزاحفة الخطية ذات التغذية الراجعة (LFSR) على بوابات XOR لتوليد تتابعات شبه عشوائية، وتُفحص بجداول الصدق واختبارات العشوائية وممانعة الارتباط. بينما تعتمد DES على بنية فيستل (Feistel) وعمليات التبديل والتعويض وصناديق S-box.
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header-row">
+            <h2 class="card-title">الفصل الثالث: المفتاح العام والتوقيع الرقمي</h2>
+            <span class="pill">الفصل 3</span>
+          </div>
+          <p><strong>التشفير غير المتماثل:</strong> يفصل بين المفتاح العام (لنشره وتشفير الرسائل أو التحقق من التوقيع) والمفتاح الخاص (لحفظه سراً لفك التشفير أو إنشاء التوقيع).</p>
+          <div class="info-callout">
+            <strong>الخوارزميات والتوثيق:</strong> يشمل نظام RSA القائم على صعوبة تحليل الأعداد الصحيحة الكبيرة إلى عواملها الأولية، ونظام إلجمال (ElGamal)، والتوقيع الرقمي ودوال التجزئة (Hash Functions) لتحقيق التكامل وعدم الإنكار.
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header-row">
+            <h2 class="card-title">نصائح سريعة للامتحان الوزاري</h2>
+            <span class="pill">إرشادات</span>
+          </div>
+          <p><strong>خطوات الحل:</strong> اكتب القانون أو القاعدة أولاً، ووضّح القيم المعطاة، ورتّب خطوات الحساب بدقة (خصوصاً في عمليات المود Mod والعمليات الثنائية XOR).</p>
+          <div class="info-callout">
+            <strong>المصطلحات:</strong> احفظ المصطلحات الأساسية بالعربية والإنجليزية (مثل Plaintext, Ciphertext, Key, XOR, LFSR, RSA, Hash) لسهولة ربطها بالأسئلة.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. Chapter Questions & Solutions -->
+    <section id="panel-chapter-qa" class="section-panel">
+      <div class="card">
+        <div class="card-header-row">
+          <h1 class="card-title">أسئلة الفصول وحلولها الكاملة</h1>
+          <span id="qaCountBadge" class="pill">عدد الأسئلة: 6</span>
+        </div>
+        <div class="filter-bar">
+          <input id="qaSearchInput" type="text" placeholder="ابحث في أسئلة الفصول..." oninput="renderChapterQA()" />
+          <select id="qaChapterSelect" onchange="renderChapterQA()">
+            <option value="all">جميع الفصول</option>
+            <option value="ch1">الفصل الأول</option>
+            <option value="ch2">الفصل الثاني</option>
+            <option value="ch3">الفصل الثالث</option>
+          </select>
+          <button type="button" class="btn-accent btn-small" onclick="toggleAllSolutions(true)">إظهار كل الحلول</button>
+          <button type="button" class="btn-light btn-small" onclick="toggleAllSolutions(false)">إخفاء كل الحلول</button>
+        </div>
+        <div id="chapterQaList"></div>
+      </div>
+    </section>
+
+    <!-- 3. Solved Problems -->
+    <section id="panel-solved" class="section-panel">
+      <div class="card">
+        <div class="card-header-row">
+          <h1 class="card-title">مسائل وأسئلة محلولة خطوة بخطوة</h1>
+          <span class="pill">تطبيق عملي</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="card" style="margin-bottom: 0; background: var(--surface-alt);">
+            <h2 class="card-title" style="font-size: 1.05rem; margin-bottom: 8px;">مسألة 1: تشفير قيصر (Caesar Cipher)</h2>
+            <p><strong>المطلوب:</strong> شفّر الحرف <code>K</code> بمفتاح إزاحة <code>k = 3</code> ضمن الأبجدية الإنجليزية (A=0 إلى Z=25).</p>
+            <div class="info-callout" style="background: #ffffff;">
+              1. ترتيب الحرف <code>K</code> يساوي <code>10</code>.<br />
+              2. نطبق قاعدة التشفير: <code>C = (10 + 3) mod 26 = 13</code>.<br />
+              3. الحرف المقابل للترتيب <code>13</code> هو <code>N</code>.
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom: 0; background: var(--surface-alt);">
+            <h2 class="card-title" style="font-size: 1.05rem; margin-bottom: 8px;">مسألة 2: عملية XOR في التشفير المتماثل</h2>
+            <p><strong>المطلوب:</strong> جد ناتج تشفير بت النص الصريح <code>1011</code> مع بت المفتاح <code>0110</code>.</p>
+            <div class="info-callout" style="background: #ffffff;">
+              1. البت الأول: <code>1 XOR 0 = 1</code><br />
+              2. البت الثاني: <code>0 XOR 1 = 1</code><br />
+              3. البت الثالث: <code>1 XOR 1 = 0</code><br />
+              4. البت الرابع: <code>1 XOR 0 = 1</code> → الناتج: <code>1101</code>.
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom: 0; background: var(--surface-alt);">
+            <h2 class="card-title" style="font-size: 1.05rem; margin-bottom: 8px;">مسألة 3: خطوة واحدة في مسجل LFSR</h2>
+            <p><strong>المطلوب:</strong> لمسجل من 3 خانات حالته الابتدائية <code>[1, 0, 1]</code> ومعادلة التغذية <code>bit0 XOR bit2</code>، جد البت الجديد والحالة التالية.</p>
+            <div class="info-callout" style="background: #ffffff;">
+              1. بت التغذية: <code>1 XOR 1 = 0</code>.<br />
+              2. يخرج البت الأيمن (أو الأيسر حسب الإزاحة) وتُزاح الخانات.<br />
+              3. بإدخال <code>0</code> كبت جديد وإزاحة السجل تصبح الحالة التالية <code>[0, 1, 0]</code> (مع خروج البت <code>1</code>).
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom: 0; background: var(--surface-alt);">
+            <h2 class="card-title" style="font-size: 1.05rem; margin-bottom: 8px;">مسألة 4: فكرة تشفير RSA</h2>
+            <p><strong>المطلوب:</strong> إذا كان لدينا عددان أوليان <code>p = 3</code> و <code>q = 11</code>، جد <code>n</code> و <code>φ(n)</code>.</p>
+            <div class="info-callout" style="background: #ffffff;">
+              1. <code>n = p × q = 3 × 11 = 33</code>.<br />
+              2. <code>φ(n) = (p - 1)(q - 1) = 2 × 10 = 20</code>.<br />
+              3. يُختار الأس العام <code>e</code> بحيث يكون أولياً نسبياً مع <code>20</code> (مثل <code>e = 3</code> أو <code>7</code>).
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Interactive Lab -->
+    <section id="panel-lab" class="section-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom: 10px;">مختبر تشفير قيصر (حروف إنجليزية)</h2>
+          <div class="field-group">
+            <label for="caesarInput">النص</label>
+            <input id="caesarInput" type="text" value="HELLO" />
+          </div>
+          <div class="field-group">
+            <label for="caesarShift">مفتاح الإزاحة (0 - 25)</label>
+            <input id="caesarShift" type="text" value="3" />
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="btn-primary" onclick="runCaesar(true)">تشفير</button>
+            <button type="button" class="btn-light" onclick="runCaesar(false)">فك تشفير</button>
+          </div>
+          <div id="caesarOutput" class="info-callout">النتيجة: KHOOR</div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom: 10px;">حاسبة XOR الثنائية</h2>
+          <div class="field-group">
+            <label for="xorBitsA">السلسلة الثنائية الأولى (0 و 1)</label>
+            <input id="xorBitsA" type="text" value="101100" />
+          </div>
+          <div class="field-group">
+            <label for="xorBitsB">السلسلة الثنائية الثانية / المفتاح</label>
+            <input id="xorBitsB" type="text" value="011010" />
+          </div>
+          <button type="button" class="btn-accent" onclick="runXor()">حساب XOR</button>
+          <div id="xorOutput" class="info-callout">الناتج الثنائي: 110110</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Exams (Daily, Monthly, Midterm) -->
+    <section id="panel-exams" class="section-panel">
+      <div class="card">
+        <div class="card-header-row">
+          <h1 class="card-title">نظام الاختبارات (يومي • شهري • نصف السنة)</h1>
+          <span id="examTimerBadge" class="pill">الوقت المتبقي: 05:00</span>
+        </div>
+
+        <div class="filter-bar">
+          <button type="button" id="mode-daily" class="btn-primary btn-small" onclick="selectExamMode('daily')">اختبار يومي (3 أسئلة)</button>
+          <button type="button" id="mode-monthly" class="btn-light btn-small" onclick="selectExamMode('monthly')">اختبار شهري (5 أسئلة)</button>
+          <button type="button" id="mode-midterm" class="btn-light btn-small" onclick="selectExamMode('midterm')">اختبار نصف السنة (7 أسئلة)</button>
+        </div>
+
+        <p style="color: var(--muted); margin-bottom: 12px;">
+          اسم الطالب المسجل في ورقة الاختبار: <strong id="examStudentName">زائر</strong>
+        </p>
+
+        <div id="examQuestionsContainer"></div>
+
+        <div style="margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="button" class="btn-accent" onclick="gradeExam()">تسليم وتصحيح الاختبار</button>
+          <button type="button" class="btn-light" onclick="resetExam()">إعادة ضبط الاختبار</button>
+        </div>
+
+        <div id="examResultBox"></div>
+      </div>
+    </section>
+
+    <!-- 6. Diagrams -->
+    <section id="panel-diagrams" class="section-panel">
+      <div class="card">
+        <div class="card-header-row">
+          <h1 class="card-title">الرسومات والمخططات التوضيحية</h1>
+          <span class="pill">مخططات هندسية للمنهج</span>
+        </div>
+
+        <h2 class="card-title" style="font-size: 1.05rem;">1. مخطط منظومة التشفير المتماثل</h2>
+        <div class="diagram-wrap">
+          <svg viewBox="0 0 760 150" width="100%" height="150" role="img" aria-label="مخطط منظومة التشفير المتماثل">
+            <rect x="20" y="45" width="140" height="55" rx="10" fill="#e0f2fe" stroke="#0f4c81" stroke-width="2" />
+            <text x="90" y="78" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">نص صريح (P)</text>
+
+            <line x1="160" y1="72" x2="225" y2="72" stroke="#0f172a" stroke-width="2" />
+            <rect x="225" y="45" width="145" height="55" rx="10" fill="#ccfbf1" stroke="#0d9488" stroke-width="2" />
+            <text x="297" y="78" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">تشفير (Encrypt)</text>
+
+            <rect x="242" y="5" width="110" height="28" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" />
+            <text x="297" y="24" text-anchor="middle" font-size="12" font-weight="bold" fill="#92400e">مفتاح سري (K)</text>
+            <line x1="297" y1="33" x2="297" y2="45" stroke="#b45309" stroke-width="1.5" />
+
+            <line x1="370" y1="72" x2="425" y2="72" stroke="#0f172a" stroke-width="2" />
+            <rect x="425" y="45" width="140" height="55" rx="10" fill="#e2e8f0" stroke="#334155" stroke-width="2" />
+            <text x="495" y="78" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">نص مشفر (C)</text>
+
+            <line x1="565" y1="72" x2="615" y2="72" stroke="#0f172a" stroke-width="2" />
+            <rect x="615" y="45" width="125" height="55" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2" />
+            <text x="677" y="78" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">فك التشفير</text>
+          </svg>
+        </div>
+
+        <h2 class="card-title" style="font-size: 1.05rem; margin-top: 20px;">2. بنية مسجل الإزاحة الخطي LFSR</h2>
+        <div class="diagram-wrap">
+          <svg viewBox="0 0 760 150" width="100%" height="150" role="img" aria-label="بنية مسجل الإزاحة الخطي">
+            <rect x="90" y="42" width="90" height="46" rx="8" fill="#eef3f9" stroke="#0f4c81" stroke-width="2" />
+            <text x="135" y="70" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">الخانة S0</text>
+
+            <rect x="220" y="42" width="90" height="46" rx="8" fill="#eef3f9" stroke="#0f4c81" stroke-width="2" />
+            <text x="265" y="70" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">الخانة S1</text>
+
+            <rect x="350" y="42" width="90" height="46" rx="8" fill="#eef3f9" stroke="#0f4c81" stroke-width="2" />
+            <text x="395" y="70" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">الخانة S2</text>
+
+            <line x1="180" y1="65" x2="220" y2="65" stroke="#0f172a" stroke-width="2" />
+            <line x1="310" y1="65" x2="350" y2="65" stroke="#0f172a" stroke-width="2" />
+            <line x1="440" y1="65" x2="540" y2="65" stroke="#0f172a" stroke-width="2" />
+            <text x="595" y="70" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f766e">بت الخرج (Keystream)</text>
+
+            <circle cx="265" cy="118" r="18" fill="#ccfbf1" stroke="#0d9488" stroke-width="2" />
+            <text x="265" y="123" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">XOR</text>
+            <line x1="265" y1="88" x2="265" y2="100" stroke="#0d9488" stroke-width="2" />
+            <line x1="395" y1="88" x2="395" y2="118" stroke="#0d9488" stroke-width="2" />
+            <line x1="395" y1="118" x2="283" y2="118" stroke="#0d9488" stroke-width="2" />
+            <line x1="247" y1="118" x2="45" y2="118" stroke="#0d9488" stroke-width="2" />
+            <line x1="45" y1="118" x2="45" y2="65" stroke="#0d9488" stroke-width="2" />
+            <line x1="45" y1="65" x2="90" y2="65" stroke="#0d9488" stroke-width="2" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Sources & References -->
+    <section id="panel-sources" class="section-panel">
+      <div class="card">
+        <div class="card-header-row">
+          <h1 class="card-title">المصادر والمراجع العلمية والمنهجية</h1>
+          <span class="pill">المرجع التعليمي</span>
+        </div>
+        <ul style="padding-right: 20px; display: grid; gap: 10px;">
+          <li><strong>المنهج الدراسي الرسمي:</strong> كتاب مادة (نظم التشفير) للصف الثالث المهني — فرع الحاسوب وتقنية المعلومات، اختصاص الأمن السيبراني.</li>
+          <li><strong>مبادئ التشفير الكلاسيكي والحديث:</strong> أنظمة التعويض والانتقال، التشفير المتماثل، المسجلات الزاحفة الخطية (LFSR)، وخوارزميات المفتاح العام والتوقيع الرقمي.</li>
+          <li><strong>المراجع التكميلية:</strong> أدلة أساسيات أمن المعلومات والرياضيات المتقطعة والحساب النمطي (Modular Arithmetic).</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-creator">تم الانشاء بواسطه سيف عدي هاشم</div>
+    <div>منصة نظم التشفير التعليمية — الصف الثالث المهني (أمن سيبراني)</div>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = "crypto_platform_student_v1";
+
+    const chapterQuestions = [
+      {
+        id: "q1",
+        chapter: "ch1",
+        chapterLabel: "الفصل الأول",
+        question: "ما المقصود بمبدأ كيركهوفس (Kerckhoffs's Principle) في أنظمة التشفير؟",
+        answer: "ينص مبدأ كيركهوفس على أن أمن نظام التشفير يجب أن يعتمد بالكامل على سرية المفتاح، وليس على إبقاء خوارزمية التشفير نفسها سرية."
+      },
+      {
+        id: "q2",
+        chapter: "ch1",
+        chapterLabel: "الفصل الأول",
+        question: "قارن بإيجاز بين تشفير التعويض (Substitution) وتشفير الانتقال (Transposition).",
+        answer: "تشفير التعويض يستبدل حروف النص الصريح بحروف أو رموز أخرى مع بقاء ترتيبها، بينما تشفير الانتقال يحافظ على الحروف ذاتها ويعيد ترتيب مواقعها."
+      },
+      {
+        id: "q3",
+        chapter: "ch2",
+        chapterLabel: "الفصل الثاني",
+        question: "متى يحقق نظام المرة الواحدة (One-Time Pad - OTP) سرية مثالية؟",
+        answer: "عندما يكون المفتاح عشوائياً بالكامل، وطوله مساوياً لطول الرسالة أو أطول منها، ولا يُعاد استخدامه أبداً."
+      },
+      {
+        id: "q4",
+        chapter: "ch2",
+        chapterLabel: "الفصل الثاني",
+        question: "ما وظيفة المسجلات الزاحفة الخطية ذات التغذية الراجعة (LFSR) في أنظمة التشفير الانسيابي؟",
+        answer: "تُستخدم لتوليد تتابعات بتات شبه عشوائية (Keystream) تُدمج غالباً مع النص الصريح عبر بوابة XOR لإنتاج النص المشفر."
+      },
+      {
+        id: "q5",
+        chapter: "ch3",
+        chapterLabel: "الفصل الثالث",
+        question: "ما الفرق الأساسي بين التشفير المتماثل والتشفير غير المتماثل (المفتاح العام)؟",
+        answer: "التشفير المتماثل يستخدم مفتاحاً مشتركاً واحداً للتشفير وفك التشفير، بينما التشفير غير المتماثل يستخدم زوجاً من المفاتيح: مفتاحاً عاماً ومفتاحاً خاصاً."
+      },
+      {
+        id: "q6",
+        chapter: "ch3",
+        chapterLabel: "الفصل الثالث",
+        question: "ما الهدف من التوقيع الرقمي (Digital Signature) في الاتصالات الآمنة؟",
+        answer: "تحقيق أصالة المرسل (Authentication)، وسلامة الرسالة من التعديل (Integrity)، ومنع المرسل من إنكار إرساله لها (Non-repudiation)."
+      }
+    ];
+
+    const examBank = [
+      {
+        q: "في تشفير قيصر، إذا كان ترتيب الحرف 'A' هو 0، فما ناتج (0 + 5) mod 26؟",
+        options: ["5 (الحرف F)", "4 (الحرف E)", "6 (الحرف G)"],
+        correct: 0,
+        modes: ["daily", "monthly", "midterm"]
+      },
+      {
+        q: "ما ناتج العملية 1 XOR 1 في المنطق الثنائي؟",
+        options: ["1", "0", "غير معرف"],
+        correct: 1,
+        modes: ["daily", "monthly", "midterm"]
+      },
+      {
+        q: "أي نوع من التشفير يعتمد على مفتاح عام ومفتاح خاص؟",
+        options: ["التشفير غير المتماثل", "شيفرة قيصر فقط", "التعويض الأحادي الثابت"],
+        correct: 0,
+        modes: ["daily", "monthly", "midterm"]
+      },
+      {
+        q: "ما اسم المبدأ الذي يجعل سرية المفتاح أساس أمان النظام؟",
+        options: ["مبدأ كيركهوفس", "مبدأ الإزاحة الثابتة", "مبدأ التجزئة العكسية"],
+        correct: 0,
+        modes: ["monthly", "midterm"]
+      },
+      {
+        q: "في RSA، إذا كان p = 5 و q = 7، فما قيمة n؟",
+        options: ["12", "35", "24"],
+        correct: 1,
+        modes: ["monthly", "midterm"]
+      },
+      {
+        q: "ما البوابة المنطقية الأكثر شيوعاً لدمج المفتاح العشوائي مع النص في التشفير الانسيابي؟",
+        options: ["XOR", "NAND", "NOR"],
+        correct: 0,
+        modes: ["midterm"]
+      },
+      {
+        q: "أي خاصية تمنع المرسل من إنكار إرساله للرسالة الموقّعة رقمياً؟",
+        options: ["عدم الإنكار (Non-repudiation)", "الضغط (Compression)", "الازدواجية (Duplex)"],
+        correct: 0,
+        modes: ["midterm"]
+      }
+    ];
+
+    let currentExamMode = "daily";
+    let timerSeconds = 300;
+    let timerInterval = null;
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".nav-tab").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".section-panel").forEach((panel) => {
+        panel.classList.toggle("active", panel.id === "panel-" + tabName);
+      });
+    }
+
+    function openLoginModal() {
+      const saved = getStudentProfile();
+      document.getElementById("studentNameInput").value = saved.name || "";
+      document.getElementById("schoolNameInput").value = saved.school || "";
+      document.getElementById("loginModal").classList.add("open");
+      document.getElementById("studentNameInput").focus();
+    }
+
+    function closeLoginModal() {
+      document.getElementById("loginModal").classList.remove("open");
+    }
+
+    function getStudentProfile() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveStudentProfile() {
+      const nameVal = document.getElementById("studentNameInput").value.trim();
+      const schoolVal = document.getElementById("schoolNameInput").value.trim();
+      const finalName = nameVal || "زائر";
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ name: finalName, school: schoolVal }));
+      applyStudentProfile();
+      closeLoginModal();
+    }
+
+    function applyStudentProfile() {
+      const profile = getStudentProfile();
+      const displayName = profile.name || "زائر";
+      const schoolText = profile.school ? ` (${profile.school})` : "";
+      document.getElementById("headerStudentDisplay").textContent = `الطالب: ${displayName}${schoolText}`;
+      document.getElementById("examStudentName").textContent = `${displayName}${schoolText}`;
+    }
+
+    function renderChapterQA() {
+      const query = document.getElementById("qaSearchInput").value.trim().toLowerCase();
+      const chapter = document.getElementById("qaChapterSelect").value;
+      const container = document.getElementById("chapterQaList");
+
+      const filtered = chapterQuestions.filter((item) => {
+        const matchesChapter = chapter === "all" || item.chapter === chapter;
+        const matchesText =
+          !query ||
+          item.question.toLowerCase().includes(query) ||
+          item.answer.toLowerCase().includes(query);
+        return matchesChapter && matchesText;
+      });
+
+      document.getElementById("qaCountBadge").textContent = `عدد الأسئلة: ${filtered.length}`;
+
+      if (!filtered.length) {
+        container.innerHTML = '<div class="info-callout">لا توجد أسئلة مطابقة لبحثك الحالي.</div>';
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map(
+          (item, idx) => `
+          <div class="card" style="margin-bottom: 12px; background: var(--surface-alt);">
+            <div class="card-header-row">
+              <span class="pill">${item.chapterLabel} • سؤال ${idx + 1}</span>
+              <button type="button" class="btn-primary btn-small" onclick="toggleSingleSolution('${item.id}')">عرض / إخفاء الحل</button>
+            </div>
+            <p style="font-weight: 700;">${item.question}</p>
+            <div id="sol-${item.id}" class="solution-box">${item.answer}</div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function toggleSingleSolution(id) {
+      const box = document.getElementById("sol-" + id);
+      if (box) box.classList.toggle("show");
+    }
+
+    function toggleAllSolutions(show) {
+      document.querySelectorAll(".solution-box").forEach((box) => {
+        box.classList.toggle("show", show);
+      });
+    }
+
+    function runCaesar(encrypt) {
+      const text = document.getElementById("caesarInput").value || "";
+      let shift = parseInt(document.getElementById("caesarShift").value, 10);
+      if (Number.isNaN(shift)) shift = 0;
+      shift = ((shift % 26) + 26) % 26;
+      const effectiveShift = encrypt ? shift : (26 - shift) % 26;
+
+      let result = "";
+      for (const ch of text) {
+        const code = ch.charCodeAt(0);
+        if (code >= 65 && code <= 90) {
+          result += String.fromCharCode(((code - 65 + effectiveShift) % 26) + 65);
+        } else if (code >= 97 && code <= 122) {
+          result += String.fromCharCode(((code - 97 + effectiveShift) % 26) + 97);
+        } else {
+          result += ch;
+        }
+      }
+
+      document.getElementById("caesarOutput").textContent =
+        (encrypt ? "النص المشفر: " : "النص بعد فك التشفير: ") + result;
+    }
+
+    function runXor() {
+      const a = (document.getElementById("xorBitsA").value || "").replace(/[^01]/g, "");
+      const b = (document.getElementById("xorBitsB").value || "").replace(/[^01]/g, "");
+      const len = Math.max(a.length, b.length);
+      if (!len) {
+        document.getElementById("xorOutput").textContent = "يرجى إدخال أرقام ثنائية (0 و 1) صحيحة.";
+        return;
+      }
+      const pa = a.padStart(len, "0");
+      const pb = b.padStart(len, "0");
+      let out = "";
+      for (let i = 0; i < len; i++) {
+        out += pa[i] === pb[i] ? "0" : "1";
+      }
+      document.getElementById("xorOutput").textContent = `الناتج الثنائي: ${out}`;
+    }
+
+    function selectExamMode(mode) {
+      currentExamMode = mode;
+      ["daily", "monthly", "midterm"].forEach((m) => {
+        const btn = document.getElementById("mode-" + m);
+        btn.className = m === mode ? "btn-primary btn-small" : "btn-light btn-small";
+      });
+      timerSeconds = mode === "daily" ? 300 : mode === "monthly" ? 600 : 900;
+      renderExam();
+      startTimer();
+    }
+
+    function renderExam() {
+      const questions = examBank.filter((q) => q.modes.includes(currentExamMode));
+      const container = document.getElementById("examQuestionsContainer");
+      document.getElementById("examResultBox").innerHTML = "";
+
+      container.innerHTML = questions
+        .map(
+          (item, qIdx) => `
+          <div class="card" style="margin-bottom: 12px; background: var(--surface-alt);">
+            <p style="font-weight: 700;">س${qIdx + 1}: ${item.q}</p>
+            ${item.options
+              .map(
+                (opt, oIdx) => `
+                <label class="quiz-option">
+                  <input type="radio" name="exam_q_${qIdx}" value="${oIdx}" />
+                  <span>${opt}</span>
+                </label>
+              `
+              )
+              .join("")}
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      updateTimerLabel();
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          updateTimerLabel();
+        } else {
+          clearInterval(timerInterval);
+          gradeExam();
+        }
+      }, 1000);
+    }
+
+    function updateTimerLabel() {
+      const mins = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+      const secs = String(timerSeconds % 60).padStart(2, "0");
+      document.getElementById("examTimerBadge").textContent = `الوقت المتبقي: ${mins}:${secs}`;
+    }
+
+    function gradeExam() {
+      const questions = examBank.filter((q) => q.modes.includes(currentExamMode));
+      let score = 0;
+      questions.forEach((item, qIdx) => {
+        const selected = document.querySelector(`input[name="exam_q_${qIdx}"]:checked`);
+        if (selected && parseInt(selected.value, 10) === item.correct) {
+          score++;
+        }
+      });
+
+      const student = getStudentProfile().name || "زائر";
+      const pct = Math.round((score / questions.length) * 100);
+      const passed = pct >= 50;
+
+      document.getElementById("examResultBox").innerHTML = `
+        <div class="result-banner ${passed ? "result-pass" : "result-review"}">
+          الطالب: ${student} — الدرجة: ${score} من ${questions.length} (${pct}%) — ${
+            passed ? "ناجح / أداء جيد" : "يحتاج إلى مراجعة إضافية"
+          }
+        </div>
+      `;
+    }
+
+    function resetExam() {
+      selectExamMode(currentExamMode);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      applyStudentProfile();
+      renderChapterQA();
+      selectExamMode("daily");
+      const profile = getStudentProfile();
+      if (!profile.name) {
+        openLoginModal();
+      }
+    });
+  </script>
+</body>
+</html>
